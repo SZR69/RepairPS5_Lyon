@@ -22,7 +22,6 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { formatPrice, PRICES, type PriceValue } from "./prices";
 
-type ThemeId = "light" | "dark" | "direct";
 type PageId = "home" | "prices" | "quote" | "contact" | "legal";
 type RepairType = "Console" | "Manette" | "Les deux";
 type ConsoleType = "PS4" | "PS5 Standard" | "PS5 Digital" | "PS5 Slim" | "PS5 Pro";
@@ -47,12 +46,6 @@ type Step = {
   title: string;
   options: readonly string[];
 };
-
-const THEMES: readonly { id: ThemeId; short: string; label: string }[] = [
-  { id: "light", short: "01", label: "Studio clair" },
-  { id: "dark", short: "02", label: "Atelier sombre" },
-  { id: "direct", short: "03", label: "Questionnaire direct" },
-];
 
 const NAV: readonly { id: PageId; label: string }[] = [
   { id: "home", label: "Accueil" },
@@ -181,7 +174,6 @@ function estimateLabel(estimate: Estimate): string {
 }
 
 function App() {
-  const [theme, setTheme] = useState<ThemeId>("direct");
   const [page, setPage] = useState<PageId>("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -193,19 +185,18 @@ function App() {
   };
 
   return (
-    <div className={`site theme-${theme}`}>
-      <VersionSelector theme={theme} onTheme={setTheme} />
+    <div className="site theme-direct">
       <Header page={page} navigate={navigate} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main>
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${theme}-${page}`}
+            key={page}
             initial={reducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.28 }}
           >
-            {page === "home" && <Home theme={theme} navigate={navigate} />}
+            {page === "home" && <DirectHome navigate={navigate} />}
             {page === "prices" && <PricesPage navigate={navigate} />}
             {page === "quote" && <QuotePage />}
             {page === "contact" && <ContactPage />}
@@ -214,27 +205,6 @@ function App() {
         </AnimatePresence>
       </main>
       <Footer navigate={navigate} />
-    </div>
-  );
-}
-
-function VersionSelector({ theme, onTheme }: { theme: ThemeId; onTheme: (theme: ThemeId) => void }) {
-  return (
-    <div className="version-bar" aria-label="Sélection de la proposition graphique">
-      <span className="version-label">Comparer les pistes</span>
-      <div className="version-options">
-        {THEMES.map((item) => (
-          <button
-            className={theme === item.id ? "version-button active" : "version-button"}
-            key={item.id}
-            onClick={() => onTheme(item.id)}
-            aria-pressed={theme === item.id}
-          >
-            <span>{item.short}</span>
-            <strong>{item.label}</strong>
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
@@ -278,12 +248,6 @@ function Header({
       </button>
     </header>
   );
-}
-
-function Home({ theme, navigate }: { theme: ThemeId; navigate: (page: PageId) => void }) {
-  if (theme === "direct") return <DirectHome navigate={navigate} />;
-  if (theme === "dark") return <DarkHome navigate={navigate} />;
-  return <LightHome navigate={navigate} />;
 }
 
 function LightHome({ navigate }: { navigate: (page: PageId) => void }) {
