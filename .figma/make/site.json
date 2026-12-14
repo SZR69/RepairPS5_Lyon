@@ -1,7 +1,7 @@
 {
-  "description": "Compare réparation et entretien de consoles et manettes à Lyon ou par livraison, consultez les tarifs et obtenez une estimation personnalisée à transmettre facilement.",
+  "description": "Réparation PS5, PS4 et manettes à Lyon : nettoyage, panne HDMI, surchauffe et joystick drift. Devis gratuit et garantie 2 mois.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

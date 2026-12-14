@@ -250,97 +250,22 @@ function Header({
   );
 }
 
-function LightHome({ navigate }: { navigate: (page: PageId) => void }) {
-  return (
-    <>
-      <section className="light-hero">
-        <div className="hero-copy">
-          <p className="eyebrow">Réparation indépendante · Lyon</p>
-          <motion.h1 initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.38 }}>
-            Votre console mérite un travail précis.
-          </motion.h1>
-          <p className="hero-lead">
-            Entretien, drift et modifications de manettes. Un diagnostic clair, un devis gratuit, sans mauvaise surprise.
-          </p>
-          <div className="hero-actions">
-            <button className="primary-button" onClick={() => navigate("quote")}>
-              Estimer mon devis <ArrowRight size={18} />
-            </button>
-            <button className="text-button" onClick={() => navigate("prices")}>Voir les tarifs</button>
-          </div>
-          <TrustLine />
-        </div>
-        <div className="controller-photo">
-          <img src="/assets/controller-studio.webp" alt="Manette blanche et noire présentée en studio" />
-          <span className="photo-caption">Modification clic souris · env. 0,2 mm</span>
-        </div>
-      </section>
-      <ServiceStrip navigate={navigate} />
-    </>
-  );
-}
-
-function DarkHome({ navigate }: { navigate: (page: PageId) => void }) {
-  const [position, setPosition] = useState(52);
-  return (
-    <>
-      <section className="dark-hero">
-        <div className="dark-heading">
-          <p className="eyebrow">L’atelier · Lyon ou livraison</p>
-          <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
-            La différence se voit.<br /><span>Et s’entend.</span>
-          </motion.h1>
-          <p>Redonnez de l’air à votre console avec un entretien soigné et garanti 2 mois.</p>
-        </div>
-        <div className="compare-wrap">
-          <div className="compare" style={{ "--position": `${position}%` } as React.CSSProperties}>
-            <img className="compare-image before" src="/assets/fan-before.webp" alt="Ventilateur avant entretien" />
-            <div className="after-clip">
-              <img className="compare-image after" src="/assets/fan-after.webp" alt="Ventilateur après entretien" />
-            </div>
-            <span className="compare-tag tag-before">Avant</span>
-            <span className="compare-tag tag-after">Après</span>
-            <div className="compare-line"><SlidersHorizontal size={17} /></div>
-            <input
-              aria-label="Comparer avant et après"
-              type="range"
-              min="10"
-              max="90"
-              value={position}
-              onChange={(event) => setPosition(Number(event.target.value))}
-            />
-          </div>
-          <div className="compare-caption">
-            <span>Nettoyage ventilateur</span>
-            <strong>À partir de 20 €</strong>
-          </div>
-        </div>
-        <div className="dark-actions">
-          <button className="primary-button" onClick={() => navigate("quote")}>Demander un devis <ArrowRight size={18} /></button>
-          <TrustLine />
-        </div>
-      </section>
-      <ServiceStrip navigate={navigate} />
-    </>
-  );
-}
-
 function DirectHome({ navigate }: { navigate: (page: PageId) => void }) {
-  const choices: readonly { label: RepairType; image: string; detail: string }[] = [
-    { label: "Console", image: "/assets/home-console-v5.webp", detail: "Entretien, chauffe, bruit, HDMI" },
-    { label: "Manette", image: "/assets/home-controller-v5.webp", detail: "Caméra qui bouge toute seule (joystick drift), clic souris et customisation" },
-    { label: "Les deux", image: "/assets/home-bundle-v6.webp", detail: "Tarifs groupés disponibles" },
+  const choices: readonly { label: RepairType; image: string; alt: string; detail: string }[] = [
+    { label: "Console", image: "/assets/home-console-v5.webp", alt: "Console PS5 à réparer à Lyon", detail: "Entretien, chauffe, bruit, HDMI" },
+    { label: "Manette", image: "/assets/home-controller-v5.webp", alt: "Manette à réparer à Lyon", detail: "Caméra qui bouge toute seule (joystick drift), clic souris et customisation" },
+    { label: "Les deux", image: "/assets/home-bundle-v6.webp", alt: "Console et manette à réparer à Lyon", detail: "Tarifs groupés disponibles" },
   ];
   return (
     <section className="direct-hero">
       <div className="direct-intro">
         <div>
-          <p className="eyebrow">Devis gratuit · Réponse en message privé</p>
+          <p className="eyebrow">Réparation PS5, PS4 et manettes à Lyon</p>
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
             Que faut-il réparer ?
           </motion.h1>
         </div>
-        <p>Trois minutes suffisent pour préparer une demande précise.</p>
+        <p>Nettoyage, panne HDMI, surchauffe ou joystick drift. Devis gratuit, dépôt à Lyon ou envoi après validation.</p>
       </div>
       <div className="direct-grid">
         {choices.map((choice) => {
@@ -356,7 +281,7 @@ function DirectHome({ navigate }: { navigate: (page: PageId) => void }) {
               whileTap={{ scale: 0.985 }}
               transition={{ duration: 0.22 }}
             >
-              <img className="card-photo" src={choice.image} alt={`${choice.label} à réparer`} />
+              <img className="card-photo" src={choice.image} alt={choice.alt} />
               <span className="card-text"><strong>{choice.label}</strong><small>{choice.detail}</small></span>
               <ArrowRight className="card-arrow" size={20} />
             </motion.button>
@@ -378,17 +303,6 @@ function TrustLine() {
       <span><ShieldCheck size={15} /> Garantie 2 mois</span>
       <span><Sparkles size={15} /> Travail soigné</span>
     </div>
-  );
-}
-
-function ServiceStrip({ navigate }: { navigate: (page: PageId) => void }) {
-  return (
-    <section className="service-strip">
-      <div><DeviceVisual kind="ps5" compact /><strong>Entretien console</strong><small>Dépoussiérage et thermique</small></div>
-      <div><DeviceVisual kind="controller" compact /><strong>Réparation manette</strong><small>Drift TMR ou Hall Effect</small></div>
-      <div><DeviceVisual kind="controller" compact /><strong>Clic souris</strong><small>Course d’environ 0,2 mm</small></div>
-      <button onClick={() => navigate("prices")}>Tous les tarifs <ArrowRight size={16} /></button>
-    </section>
   );
 }
 
