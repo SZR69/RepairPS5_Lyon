@@ -1,0 +1,10 @@
+{
+  "description": "Compare réparation et entretien de consoles et manettes à Lyon ou par livraison, consultez les tarifs et obtenez une estimation personnalisée à transmettre facilement.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
