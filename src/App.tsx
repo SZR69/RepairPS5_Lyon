@@ -579,14 +579,6 @@ function LegalPage() {
       <PageHeading eyebrow="Informations légales" title="Mentions légales et confidentialité" />
       <p className="legal-updated">Dernière mise à jour : 14 décembre 2026</p>
 
-      <aside className="legal-warning">
-        <strong>À compléter avant la publication définitive</strong>
-        <p>
-          Le nom et prénom de l’entrepreneur, l’adresse administrative de domiciliation, les coordonnées
-          de l’hébergeur et celles du médiateur de la consommation doivent être renseignés avant la mise en ligne.
-        </p>
-      </aside>
-
       <div className="legal-sections">
         <article>
           <span>01</span>
@@ -594,11 +586,9 @@ function LegalPage() {
             <h2>Éditeur du site</h2>
             <p><strong>Nom commercial :</strong> Repair PS5 Lyon</p>
             <p><strong>Statut :</strong> Entrepreneur individuel — micro-entrepreneur</p>
-            <p><strong>Entrepreneur :</strong> [Nom et prénom à compléter]</p>
-            <p><strong>Adresse de domiciliation :</strong> [Adresse administrative à compléter]</p>
-            <p><strong>SIREN :</strong> 131 502 148</p>
+            <p><strong>Entrepreneur :</strong> Mayjis Reynard</p>
             <p><strong>E-mail :</strong> <a href="mailto:contact@repairps5lyon.com">contact@repairps5lyon.com</a></p>
-            <p><strong>Direction de la publication :</strong> [Nom et prénom de l’entrepreneur à compléter]</p>
+            <p><strong>Direction de la publication :</strong> Mayjis Reynard</p>
             <p>Service indépendant de réparation, non affilié à Sony Interactive Entertainment.</p>
           </div>
         </article>
@@ -607,10 +597,9 @@ function LegalPage() {
           <span>02</span>
           <div>
             <h2>Hébergement</h2>
-            <p>
-              L’hébergeur du site n’est pas encore choisi. Son nom, sa dénomination sociale, son adresse
-              et son numéro de téléphone devront être ajoutés dans cette rubrique avant la publication.
-            </p>
+            <p><strong>Hébergeur :</strong> Vercel Inc.</p>
+            <p><strong>Adresse :</strong> 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
+            <p><strong>Assistance :</strong> <a href="https://vercel.com/help">vercel.com/help</a></p>
           </div>
         </article>
 
@@ -681,19 +670,6 @@ function LegalPage() {
 
         <article>
           <span>07</span>
-          <div>
-            <h2>Médiation de la consommation</h2>
-            <p>
-              En cas de litige, le client doit d’abord adresser une réclamation écrite à Repair PS5 Lyon.
-              Si aucun accord n’est trouvé, il peut recourir gratuitement au médiateur de la consommation
-              dont relève l’entreprise.
-            </p>
-            <p><strong>Médiateur :</strong> [Nom, adresse et site internet à compléter avant publication]</p>
-          </div>
-        </article>
-
-        <article>
-          <span>08</span>
           <div>
             <h2>Droit applicable</h2>
             <p>
