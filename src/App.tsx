@@ -585,10 +585,11 @@ function LegalPage() {
           <div>
             <h2>Éditeur du site</h2>
             <p><strong>Nom commercial :</strong> Repair PS5 Lyon</p>
-            <p><strong>Statut :</strong> Entrepreneur individuel — micro-entrepreneur</p>
-            <p><strong>Entrepreneur :</strong> Mayjis Reynard</p>
+            <p><strong>Statut :</strong> Entrepreneur individuel</p>
+            <p><strong>Entrepreneur :</strong> Mathis Reynard</p>
+            <p><strong>SIREN :</strong> 131 502 148</p>
             <p><strong>E-mail :</strong> <a href="mailto:contact@repairps5lyon.com">contact@repairps5lyon.com</a></p>
-            <p><strong>Direction de la publication :</strong> Mayjis Reynard</p>
+            <p><strong>Direction de la publication :</strong> Mathis Reynard</p>
             <p>Service indépendant de réparation, non affilié à Sony Interactive Entertainment.</p>
           </div>
         </article>
